@@ -98,7 +98,8 @@ $(BINDIR)/%.hex: $(BINDIR)/%.bin
 	$(RISCV_BIN2HEX) -w 32 $< $@
 
 bootrom.sv: $(BINDIR)/$(PROG_NAMES).hex
-	python gen_rom.py --filename $(BINDIR)/$(PROG_NAMES).hex --title $(PROG_NAMES) --outname bootrom.sv
+	python gen_rom.py --filename $(BINDIR)/$(PROG_NAMES).hex --title bootrom --outname bootrom.sv
+	mv bootrom.sv ../rtl/
 
 # Phonies
 .PHONY: all clean compile
