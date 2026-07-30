@@ -83,7 +83,6 @@ $(BUILDDIR)/%.o: %.c
 # Linking
 $(BINDIR)/%.elf: $(BUILDDIR)/%.o $(CRT0_OBJ) $(LIB_OBJS) $(LINK) $(LINK_B)
 	$(RISCV_CC) -o $@ $(filter-out $(LINK), $^) $(RISCV_LDFLAGS) -T$(LINK); \
-	echo "\nin else $@\n"; \
 
 # Dump ELF data and disassembly
 $(BINDIR)/%.dump: $(BINDIR)/%.elf
@@ -98,12 +97,15 @@ $(BINDIR)/%.bin: $(BINDIR)/%.elf
 $(BINDIR)/%.hex: $(BINDIR)/%.bin
 	$(RISCV_BIN2HEX) -w 32 $< $@
 
+bootrom.sv: $(BINDIR)/$(PROG_NAMES).hex
+	python gen_rom.py --filename $(BINDIR)/$(PROG_NAMES).hex --title $(PROG_NAMES) --outname bootrom.sv
+
 # Phonies
 .PHONY: all clean compile
 
 clean:
-	rm -rf $(BINDIR) $(BUILDDIR)
+	rm -rf $(BINDIR) $(BUILDDIR) bootrom.sv
 
-compile: $(BINDIR) $(BUILDDIR) $(ALL_TARGETS)
+compile: $(BINDIR) $(BUILDDIR) $(ALL_TARGETS) bootrom.sv
 
 -include $(DEPFILES)
