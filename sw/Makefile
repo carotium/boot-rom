@@ -105,7 +105,7 @@ bootrom.sv: $(BINDIR)/$(PROG_NAMES).hex
 .PHONY: all clean compile
 
 clean:
-	rm -rf $(BINDIR) $(BUILDDIR) bootrom.sv
+	rm -rf $(BINDIR) $(BUILDDIR) rtl/bootrom.sv
 
 compile: $(BINDIR) $(BUILDDIR) $(ALL_TARGETS) bootrom.sv
 
